@@ -8,7 +8,6 @@ import {
   ZoomIn,
   ZoomOut
 } from 'lucide-react';
-import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { useEffect, useRef, useState } from 'react';
 import { Document, Page, pdfjs } from 'react-pdf';
 
@@ -22,13 +21,14 @@ import {
   DialogPortal,
   DialogTitle
 } from '@/components/ui/dialog';
+import { getPdfWorkerUrl } from '@/lib/pdf';
 
 import { type IPdfElement } from 'client-types/';
 
 import 'react-pdf/dist/Page/AnnotationLayer.css';
 import 'react-pdf/dist/Page/TextLayer.css';
 
-pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
+pdfjs.GlobalWorkerOptions.workerSrc = getPdfWorkerUrl();
 
 interface PDFViewerProps {
   url: string;
